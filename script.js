@@ -58,4 +58,25 @@ musicToggle.addEventListener('click', async () => {
 });
 syncMusicControl();
 // Start with sound when the browser permits it; if autoplay is blocked, the floating control starts playback on tap.
-weddingAudio.play().catch(syncMusicControl);
+const splash = document.getElementById('splash');
+function openInvitation(startMusic) {
+  // play() runs inside the tap handler, which is what lets iPhone/Android browsers allow sound.
+  if (startMusic) weddingAudio.play().catch(syncMusicControl);
+  document.body.classList.remove('splash-on');
+  if (splash) {
+    splash.classList.add('is-hidden');
+    window.setTimeout(() => splash.remove(), 900);
+  }
+  window.scrollTo(0, 0);
+}
+const splashOpen = document.getElementById('splash-open');
+if (splashOpen) splashOpen.addEventListener('click', () => openInvitation(true));
+// Some desktop browsers allow autoplay with sound; if so, skip the cover. Otherwise the cover waits for a tap.
+weddingAudio.play().then(() => openInvitation(false)).catch(syncMusicControl);
+
+// Pause when the tab/app goes to the background, resume when it comes back.
+let resumeAfterHidden = false;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { resumeAfterHidden = !weddingAudio.paused; weddingAudio.pause(); }
+  else if (resumeAfterHidden) { weddingAudio.play().catch(syncMusicControl); resumeAfterHidden = false; }
+});
