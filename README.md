@@ -1,4 +1,4 @@
-# Brahmleen & Kunal — Wedding Invitation
+# Brahmleen & Kunal - Wedding Invitation
 
 A mobile-friendly wedding invitation website for Brahmleen Kaur and Kunal Sagar. The site brings together their event schedule, couple photographs, custom wedding illustrations, a live countdown, venue directions, and wedding music.
 
